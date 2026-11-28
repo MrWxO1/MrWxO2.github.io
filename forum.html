@@ -36,6 +36,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let user=null,profile=null,categories=[],activeCategory=null,currentTopic=null,staff=false,admin=false;
 $('#year').textContent=new Date().getFullYear();
+$('#authToggle').addEventListener('click',showAuth);
 function msg(target,text,type=''){const el=$(target);el.innerHTML=text?'<div class="msg '+type+'">'+esc(text)+'</div>':''}
 function showAuth(){ $('#authPanel').classList.remove('hidden');$('#authPanel').scrollIntoView({behavior:'smooth',block:'center'}); }
 function setView(which){$('#mainView').classList.toggle('hidden',which!=='main');$('#detailView').classList.toggle('hidden',which!=='detail');$('#specialView').classList.toggle('hidden',which!=='special');}
