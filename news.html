@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09080d"><meta name="description" content="آخرین اخبار و اطلاعیه‌های رسمی EGO SAMP">
+<title>اخبار و اطلاعیه‌ها | EGO SAMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09080d;--panel:#15121d;--red:#e52d50;--purple:#873fe0;--muted:#aaa3b3;--line:#ffffff18}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#8d20421c,transparent 35%),var(--bg);color:#f8f6fb;font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}.wrap{width:min(980px,92%);margin:auto}header{position:sticky;top:0;z-index:5;background:#0b0a10ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;font-size:18px;display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,var(--red),var(--purple));font-size:23px}.brand small{display:block;color:#a49cab;font-size:9px;letter-spacing:2px;line-height:1}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:9px 14px;background:linear-gradient(110deg,var(--red),#a52e91);color:#fff;font-size:11px;font-weight:800}.btn.ghost{background:#ffffff09;border:1px solid var(--line)}.hero{padding:35px 0 20px}.hero-box{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(115deg,#231324,#15111d 60%,#21132c)}.kicker{color:#ff8196;font-size:10px;letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(28px,5vw,43px);margin:5px 0}.hero p{margin:0;color:var(--muted);font-size:12px}.content{padding:12px 0 65px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}.toolbar h2{font-size:18px;margin:0}.status{font-size:10px;color:var(--muted)}.items{display:grid;gap:12px}.item{padding:19px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#191622,#111019)}.item h3{margin:0 0 6px;font-size:17px}.meta{font-size:10px;color:#ff91a4;margin-bottom:10px}.body{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9d2df;font-size:12px}.empty,.error{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px}.error{color:#ff9aaa;border-color:#e52d5055}footer{border-top:1px solid var(--line);padding:22px 0;color:#827b8a;font-size:10px;text-align:center}@media(max-width:520px){.nav{height:auto;min-height:68px;padding:10px 0;align-items:flex-start}.actions{justify-content:flex-end}.btn{padding:7px 9px;font-size:10px}.hero-box{padding:20px}.item{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><span class="logo">E</span><span>EGO SAMP<small>OFFICIAL COMMUNITY</small></span></a><div class="actions"><a class="btn ghost" href="index.html">صفحه اصلی</a><a class="btn ghost" href="rules.html">قوانین</a><a class="btn" href="forum.html">انجمن</a></div></div></header>
+<section class="hero"><div class="wrap hero-box"><div class="kicker">EGO SAMP · OFFICIAL NEWS</div><h1>اخبار و اطلاعیه‌های رسمی</h1><p>آخرین اطلاعیه‌هایی که مدیریت EGO SAMP در انجمن منتشر می‌کند، در این صفحه نمایش داده می‌شوند.</p></div></section>
+<main class="wrap content"><div class="toolbar"><h2>آخرین اطلاعیه‌ها</h2><span class="status" id="status">در حال دریافت اطلاعیه‌ها…</span></div><div class="items" id="items"><div class="empty">لطفاً کمی صبر کن…</div></div></main>
+<footer><div class="wrap">© <span id="year"></span> EGO SAMP · تمامی حقوق محفوظ است.</div></footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const db=createClient('https://iadatpjjlibekmbhmxky.supabase.co','sb_publishable_-QgQkfRa3-u9qHE7Q4KbYA__IIbR4-1');
+const $=s=>document.querySelector(s);$('#year').textContent=new Date().getFullYear();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function date(v){const d=new Date(v);return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('fa-IR',{dateStyle:'long',timeStyle:'short'}).format(d)}
+async function load(){const {data,error}=await db.from('forum_announcements').select('id,title,content,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(50);if(error){$('#status').textContent='خطا در دریافت';$('#items').innerHTML='<div class="error">دریافت اطلاعیه‌ها با مشکل روبه‌رو شد. لطفاً از طریق انجمن دوباره تلاش کن.</div>';return;}$('#status').textContent=(data?.length||0)+' اطلاعیه';if(!data?.length){$('#items').innerHTML='<div class="empty">هنوز اطلاعیه‌ای منتشر نشده است. اطلاعیه‌های جدید مدیریت در همین صفحه نمایش داده می‌شوند.</div>';return;}$('#items').innerHTML=data.map(x=>'<article class="item"><h3>'+esc(x.title)+'</h3><div class="meta">✦ '+esc(date(x.created_at))+'</div><div class="body">'+esc(x.content)+'</div></article>').join('');}
+load();
+</script>
+</body></html>
